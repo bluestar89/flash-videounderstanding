@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-videounderstanding"
+version = "0.1.0"
+description = "Flash attention optimizations for video understanding models"
+requires-python = "==3.10.*"
+dependencies = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "flash-attn",
+    "einops",
+    "setuptools",
+    "decord",
+    "easydict",
+    "transformers",
+    "huggingface-hub",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ipython",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+flash-attn = { url = "https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.7.16/flash_attn-2.8.3%2Bcu126torch2.8-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl" }
+
+[tool.setuptools]
+packages = ["flash_videounderstanding"]

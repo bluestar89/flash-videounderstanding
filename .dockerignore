@@ -1,0 +1,7 @@
+.git
+.venv
+checkpoints
+outputs
+__pycache__
+*.pyc
+*.egg-info
